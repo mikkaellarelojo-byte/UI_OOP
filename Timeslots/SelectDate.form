@@ -53,7 +53,7 @@
                               <EmptySpace max="32767" attributes="0"/>
                               <Component id="btnNext" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
+                          <Component id="jPanel2" alignment="1" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                   <EmptySpace pref="160" max="32767" attributes="0"/>
@@ -63,11 +63,11 @@
         <DimensionLayout dim="1">
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
-                  <EmptySpace min="-2" pref="69" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="70" max="-2" attributes="0"/>
                   <Component id="jLabel1" min="-2" pref="41" max="-2" attributes="0"/>
-                  <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace pref="27" max="32767" attributes="0"/>
+                  <EmptySpace pref="65" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="btnNext" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnBack" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -275,14 +275,16 @@
                                   <Component id="btn26" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
                               </Group>
                               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                              <Group type="103" groupAlignment="3" attributes="0">
-                                  <Component id="btn27" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
-                                  <Component id="btn28" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
-                                  <Component id="btn29" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
-                                  <Component id="btn30" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
-                                  <Component id="btn31" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="jButton45" alignment="0" min="-2" pref="53" max="-2" attributes="0"/>
                                   <Component id="jButton25" alignment="0" min="-2" pref="53" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="3" attributes="0">
+                                      <Component id="btn27" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
+                                      <Component id="btn28" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
+                                      <Component id="btn29" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
+                                      <Component id="btn30" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
+                                      <Component id="btn31" alignment="3" min="-2" pref="53" max="-2" attributes="0"/>
+                                  </Group>
                               </Group>
                           </Group>
                       </Group>

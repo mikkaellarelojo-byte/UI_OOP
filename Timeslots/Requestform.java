@@ -8,6 +8,7 @@ public class Requestform extends JFrame {
 
     private ArrayList<CertificatePanel> certificate
             = new ArrayList<>();
+    private ScheduleManager scheduleManager;
 
     private String requestFirstName;
     private String requestMiddleName;
@@ -28,12 +29,11 @@ public class Requestform extends JFrame {
     private final Color ORANGE = new Color(205, 125, 20);
     private final Color LIGHT = new Color(248, 248, 248);
 
-    public Requestform(String firstName, String middleName, String lastName) {
-
-        requestFirstName = firstName;
-        requestMiddleName = middleName;
-        requestLastName = lastName;
-
+   public Requestform(String firstName, String middleName, String lastName, ScheduleManager scheduleManager) {
+    this.requestFirstName = firstName;
+    this.requestMiddleName = middleName;
+    this.requestLastName = lastName;
+    this.scheduleManager = scheduleManager;
 //        setTitle("Appointment System");
         setSize(1500, 700);
 
@@ -161,14 +161,17 @@ public class Requestform extends JFrame {
         // Button Actions
         btnAddAnother.addActionListener(e -> addCertificate());
 
-        btnBack.addActionListener(e -> dispose());
+        btnBack.addActionListener(e -> {
+    new SelectDate().setVisible(true);
+    dispose();
+});
 
         btnNext.addActionListener(e -> validateCertificates());
 
     }
 
     public Requestform() {
-        this("", "", "");
+        this("", "", "", null);
     }
 
     // ADD CERTIFICATE
@@ -287,9 +290,12 @@ public class Requestform extends JFrame {
                 "Certificate information completed!"
         );
 
-        Requestform next = new Requestform();
-        next.setVisible(true);
-        this.dispose();
+       // Replace lines 290-293 in Requestform.java with your target next frame:
+SelectDate next = new SelectDate();
+next.setVisible(true);
+this.dispose();
+// next.setVisible(true);
+this.dispose();
     }
 
     // BUTTON STYLE
@@ -507,10 +513,13 @@ public class Requestform extends JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel4 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+
+        jLabel4.setText("jLabel4");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -527,7 +536,7 @@ public class Requestform extends JFrame {
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 503, Short.MAX_VALUE)
+            .addGap(0, 502, Short.MAX_VALUE)
         );
 
         jScrollPane1.setViewportView(jPanel2);
@@ -535,7 +544,7 @@ public class Requestform extends JFrame {
         jLabel1.setBackground(new java.awt.Color(204, 204, 204));
         jLabel1.setFont(new java.awt.Font("Bell MT", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 153));
-        jLabel1.setText("Please entet thecertificates you are requesting for.");
+        jLabel1.setText("            Please enter the certificates you are requesting for.");
         jLabel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 153), 2, true));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -543,20 +552,20 @@ public class Requestform extends JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(55, 55, 55)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane1)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(44, Short.MAX_VALUE))
+                .addContainerGap(187, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1125, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1125, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(188, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(54, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(29, 29, 29)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 505, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(92, 92, 92))
+                .addContainerGap(59, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 514, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(83, 83, 83))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -610,6 +619,7 @@ public class Requestform extends JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;

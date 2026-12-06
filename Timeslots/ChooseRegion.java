@@ -1,3 +1,4 @@
+package timeslots;
 import java.util.HashMap;
 public class ChooseRegion extends javax.swing.JFrame {
 
@@ -146,7 +147,7 @@ public class ChooseRegion extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        instructionsPane1.setBackground(new java.awt.Color(190, 219, 255));
+        instructionsPane1.setBackground(new java.awt.Color(255, 255, 255));
         instructionsPane1.setPreferredSize(new java.awt.Dimension(1050, 450));
 
         jLabel1.setFont(new java.awt.Font("Bell MT", 1, 24)); // NOI18N
@@ -154,7 +155,7 @@ public class ChooseRegion extends javax.swing.JFrame {
         jLabel1.setText("Please specify the PSA Civil Registry System Outlet where you want to set an appointment.");
         jLabel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 102), 3, true));
 
-        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBackground(new java.awt.Color(194, 209, 220));
         jPanel2.setPreferredSize(new java.awt.Dimension(1227, 219));
 
         jComboBox1.setBackground(new java.awt.Color(255, 255, 255));
@@ -212,9 +213,9 @@ public class ChooseRegion extends javax.swing.JFrame {
                 .addContainerGap(27, Short.MAX_VALUE))
         );
 
-        jButton1.setBackground(new java.awt.Color(51, 153, 255));
+        jButton1.setBackground(new java.awt.Color(255, 255, 255));
         jButton1.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("Back");
         jButton1.setPreferredSize(new java.awt.Dimension(72, 29));
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -223,8 +224,9 @@ public class ChooseRegion extends javax.swing.JFrame {
             }
         });
 
-        jButton2.setBackground(new java.awt.Color(51, 153, 255));
+        jButton2.setBackground(new java.awt.Color(255, 255, 255));
         jButton2.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(0, 0, 0));
         jButton2.setText("Next");
         jButton2.setPreferredSize(new java.awt.Dimension(72, 29));
         jButton2.addActionListener(new java.awt.event.ActionListener() {
@@ -236,7 +238,7 @@ public class ChooseRegion extends javax.swing.JFrame {
         instructionsScrollPane.setBackground(new java.awt.Color(255, 255, 255));
 
         instructionsEditor.setEditable(false);
-        instructionsEditor.setBackground(new java.awt.Color(255, 255, 255));
+        instructionsEditor.setBackground(new java.awt.Color(194, 209, 220));
         instructionsEditor.setBorder(null);
         instructionsEditor.setContentType("text/html"); // NOI18N
         instructionsEditor.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N

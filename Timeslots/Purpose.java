@@ -1,4 +1,4 @@
-
+package timeslots;
 public class Purpose extends javax.swing.JFrame {
 
    
@@ -24,7 +24,7 @@ public class Purpose extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(190, 219, 255));
 
-        jPanel2.setBackground(new java.awt.Color(190, 219, 255));
+        jPanel2.setBackground(new java.awt.Color(194, 209, 220));
         jPanel2.setForeground(new java.awt.Color(190, 219, 255));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));

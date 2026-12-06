@@ -1,4 +1,5 @@
 package timeslots;
+
 import java.awt.Color;
 import java.time.LocalDate;
 import javax.swing.JButton;
@@ -6,75 +7,88 @@ import javax.swing.JOptionPane;
 
 public class SelectDate extends javax.swing.JFrame {
 
-    private int currentYear = 2026;
-    private int currentMonth = 12;
-    private LocalDate selectedDate = null;
+    private DateSelectionModel dateModel = new DateSelectionModel(2026, 12);
     private JButton selectedButton = null;
     private Calendar calendarModel;
     private java.util.List<JButton> dayButtons = new java.util.ArrayList<>();
-    
-    private static final String[] MONTHS = {
-    "January", "February", "March", "April", "May", "June",
-    "July", "August", "September", "October", "November", "December"
-};
 
-        public SelectDate() { // constructor
-       initComponents();
-       calendarModel = new Calendar(currentYear, currentMonth);
-       initDayButtons();
-       initMonthControls();
-    
+    private static final String[] MONTHS = {
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    };
+
+    public SelectDate() { // constructor
+
+        initComponents();
+        calendarModel = new Calendar(dateModel.getYear(), dateModel.getMonth());
+        initDayButtons();
+        initMonthControls();
+
     }
 
-    
     private void refreshMonthView() {
-   
-   int startIdx = calendarModel.getStartDayIndexSunToSat();
-int daysInMonth = calendarModel.getDaysInMonth();
 
-for (int i = 0; i < dayButtons.size(); i++) {
-    JButton btn = dayButtons.get(i);
-    int dayNum = i - startIdx + 1;
-    if (i < startIdx || dayNum > daysInMonth) {
-        btn.setText("");
-        btn.setEnabled(false);
-    } else {
-        btn.setText(String.valueOf(dayNum));
-        btn.setEnabled(true);
+        int startIdx = calendarModel.getStartDayIndexSunToSat();
+        int daysInMonth = calendarModel.getDaysInMonth();
+
+        for (int i = 0; i < dayButtons.size(); i++) {
+            JButton btn = dayButtons.get(i);
+            int dayNum = i - startIdx + 1;
+            if (i < startIdx || dayNum > daysInMonth) {
+                btn.setText("");
+                btn.setEnabled(false);
+            } else {
+                btn.setText(String.valueOf(dayNum));
+                btn.setEnabled(true);
+            }
+        }
     }
 
     // Uncomment and match your month header JLabel name if you have one:
     // lblMonthYear.setText(calendarModel.getMonthYearLabel());
-
-       
-    }
-    }
-    private void initMonthControls() {
-    cmbMonth.setModel(new javax.swing.DefaultComboBoxModel<>(MONTHS));
-    cmbMonth.setSelectedIndex(calendarModel.getMonth() - 1);
-
-    cmbMonth.addActionListener(e -> {
-        int selectedMonth = cmbMonth.getSelectedIndex() + 1;
-        if (selectedMonth >= 1 && selectedMonth <= 12) {
-            calendarModel.setMonth(selectedMonth);
-            refreshMonthView();
+    private void syncCalendarWithModel() {
+        calendarModel = new Calendar(dateModel.getYear(), dateModel.getMonth());
+        int idx = dateModel.getMonth() - 1;
+        if (cmbMonth.getSelectedIndex() != idx) {
+            cmbMonth.setSelectedIndex(idx);
         }
-    });
-
-    btnPrevMonth.addActionListener(e -> {
-        calendarModel.previousMonth();
-        cmbMonth.setSelectedIndex(calendarModel.getMonth() - 1);
+        clearSelectedButtonHighlight();
         refreshMonthView();
-    });
+    }
 
-    btnNextMonth.addActionListener(e -> {
-        calendarModel.nextMonth();
+    private void clearSelectedButtonHighlight() {
+        if (selectedButton != null) {
+            selectedButton.setBackground(Color.WHITE);
+            selectedButton.setForeground(Color.BLACK);
+            selectedButton = null;
+        }
+    }
+
+    private void initMonthControls() {
+        cmbMonth.setModel(new javax.swing.DefaultComboBoxModel<>(MONTHS));
         cmbMonth.setSelectedIndex(calendarModel.getMonth() - 1);
+
+        cmbMonth.addActionListener(e -> {
+            int selectedMonth = cmbMonth.getSelectedIndex() + 1;
+            if (selectedMonth >= 1 && selectedMonth <= 12 && selectedMonth != dateModel.getMonth()) {
+                dateModel.setMonth(selectedMonth);
+                syncCalendarWithModel();
+            }
+        });
+
+        btnPrevMonth.addActionListener(e -> {
+            dateModel.previousMonth();
+            syncCalendarWithModel();
+        });
+
+        btnNextMonth.addActionListener(e -> {
+            dateModel.nextMonth();
+            syncCalendarWithModel();
+
+            refreshMonthView();
+        });
+
         refreshMonthView();
-    });
-
-    refreshMonthView();
-
 
     }
 
@@ -84,46 +98,43 @@ for (int i = 0; i < dayButtons.size(); i++) {
 
         if (button.getText().trim().isEmpty()) {
             return;
+
+
         }
-        
-        if (selectedButton != null){
-            selectedButton.setBackground(Color.WHITE);
-            selectedButton.setForeground(Color.BLACK);
-        }
-        
-        button.setBackground(Color.DARK_GRAY);
-        button.setForeground(Color.black);
-        
-        selectedButton = button;
 
-        int day = Integer.parseInt(button.getText());
-
-        selectedDate = LocalDate.of(currentYear, currentMonth, day);
-
-        JOptionPane.showMessageDialog(this,
-                "Selected Date: " + selectedDate);
-        
+       if (selectedButton != null) {
+        selectedButton.setBackground(Color.WHITE);
+        selectedButton.setForeground(Color.BLACK);
     }
+
+    button.setBackground(Color.DARK_GRAY);
+    button.setForeground(Color.black);
+    selectedButton = button;
+
+
+    int day = Integer.parseInt(button.getText());
+    LocalDate chosen = dateModel.selectDay(day);
+    JOptionPane.showMessageDialog(this, "Selected Date: " + chosen);
+}
+
+
     private void initDayButtons() {
-dayButtons.clear();
+        dayButtons.clear();
         java.util.Collections.addAll(
-            dayButtons,
-            // Row 1 (Sun..Sat)
-            jButton7, jButton17, btn1, btn2, btn3, btn4, btn5,
-            // Row 2 (Sun..Sat) — starting with btn1, then fill in the next 6 buttons on Row 2
-            btn6, btn7, btn8, btn9, btn10, btn11, btn12,
-            // Row 3 (Sun..Sat)
-            btn13, btn14, btn15, btn16, btn17, btn18, btn19,
-            // Row 4 (Sun..Sat)
-            btn20, btn21, btn22, btn23, btn24, btn25, btn26,
-            // Row 5 (Sun..Sat)
-            btn27, btn28, btn29, btn30, btn31, jButton45, jButton25
+                dayButtons,
+                // Row 1 (Sun..Sat)
+                jButton7, jButton17, btn1, btn2, btn3, btn4, btn5,
+                // Row 2 (Sun..Sat) — starting with btn1, then fill in the next 6 buttons on Row 2
+                btn6, btn7, btn8, btn9, btn10, btn11, btn12,
+                // Row 3 (Sun..Sat)
+                btn13, btn14, btn15, btn16, btn17, btn18, btn19,
+                // Row 4 (Sun..Sat)
+                btn20, btn21, btn22, btn23, btn24, btn25, btn26,
+                // Row 5 (Sun..Sat)
+                btn27, btn28, btn29, btn30, btn31, jButton45, jButton25
         );
     }
 
-    
-
-    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -780,14 +791,15 @@ dayButtons.clear();
                             .addComponent(btn25, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btn26, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(btn27, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btn28, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btn29, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btn30, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btn31, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButton45, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jButton25, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(jButton25, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(btn27, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btn28, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btn29, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btn30, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addComponent(btn31, javax.swing.GroupLayout.PREFERRED_SIZE, 53, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                 .addContainerGap(50, Short.MAX_VALUE))
         );
 
@@ -829,17 +841,17 @@ dayButtons.clear();
                             .addComponent(btnBack)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnNext))
-                        .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(160, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(69, 69, 69)
+                .addGap(70, 70, 70)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(57, 57, 57)
+                .addGap(18, 18, 18)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 65, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnNext)
                     .addComponent(btnBack))
@@ -865,7 +877,16 @@ dayButtons.clear();
     }//GEN-LAST:event_jButton7ActionPerformed
 
     private void btn6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn6ActionPerformed
-        selectDate(evt);
+
+    LocalDate chosen = dateModel.getSelectedDate();
+    if (chosen == null) {
+        JOptionPane.showMessageDialog(this, "Please select a date first!");
+        return;
+    }
+
+    TimeSlot timeSlotFrame = new TimeSlot(chosen);
+    timeSlotFrame.setVisible(true);
+    this.dispose();
     }//GEN-LAST:event_btn6ActionPerformed
 
     private void btn13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn13ActionPerformed
@@ -1008,16 +1029,17 @@ dayButtons.clear();
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextActionPerformed
-  if (selectedDate == null) {
-        JOptionPane.showMessageDialog(this, "Please select a date first!");
-        return;
-    }
+        LocalDate chosen = dateModel.getSelectedDate();
+        if (chosen == null) {
+            JOptionPane.showMessageDialog(this, "Please select a date first!");
+            return;
+        }
 
-    TimeSlot timeSlotFrame = new TimeSlot(selectedDate);
-    timeSlotFrame.setVisible(true);
-    this.dispose();
+        TimeSlot timeSlotFrame = new TimeSlot(chosen);
+        timeSlotFrame.setVisible(true);
+        this.dispose();
 
-    
+
     }//GEN-LAST:event_btnNextActionPerformed
 
     private void cmbMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMonthActionPerformed

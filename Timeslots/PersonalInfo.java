@@ -1,4 +1,4 @@
-
+package timeslots;
 import javax.swing.JOptionPane;
 import java.awt.Color;
 
@@ -36,7 +36,7 @@ public class PersonalInfo extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(100, 100));
 
-        jPanel1.setBackground(new java.awt.Color(190, 219, 255));
+        jPanel1.setBackground(new java.awt.Color(194, 209, 220));
         jPanel1.setMaximumSize(new java.awt.Dimension(1450, 629));
 
         jLabel1.setFont(new java.awt.Font("Bell MT", 0, 20)); // NOI18N
@@ -309,10 +309,11 @@ public class PersonalInfo extends javax.swing.JFrame {
             String LastName = txtLastName.getText();
             
             Requestform next = new Requestform(
-            FirstName,
-            MiddleName,
-            LastName
-         );   
+    FirstName,
+    MiddleName,
+    LastName,
+    null
+);
             next.setVisible(true);
             this.dispose();
 //            

@@ -1,4 +1,4 @@
-
+package timeslots;
 public class Main extends javax.swing.JFrame {
 
     /**
@@ -29,7 +29,7 @@ public class Main extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(190, 219, 255));
+        jPanel1.setBackground(new java.awt.Color(194, 209, 220));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(51, 51, 255), 3));
 
         jButton1.setBackground(new java.awt.Color(255, 255, 255));

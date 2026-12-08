@@ -1,4 +1,3 @@
-//package timeslots;
 
 import java.awt.Color;
 import java.io.FileWriter;

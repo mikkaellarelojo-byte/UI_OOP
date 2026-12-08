@@ -1,4 +1,3 @@
-//package timeslots;
 
 import javax.swing.JOptionPane;
 import java.awt.Color;

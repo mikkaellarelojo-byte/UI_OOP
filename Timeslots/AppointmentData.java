@@ -10,4 +10,5 @@ public class AppointmentData {
     public String cert3 = "";
     public String email = "";
     public String mobileNumber = "";
+    
 }

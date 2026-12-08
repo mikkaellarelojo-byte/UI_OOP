@@ -1,13 +1,8 @@
-//package timeslots;
 
 import java.io.FileWriter;
 import java.time.LocalDate;
 import javax.swing.JOptionPane;
 
-/**
- *
- * @author Matt Laurence Santos
- */
 public class TimeSlot extends javax.swing.JFrame {
 
     private AppointmentData data;
@@ -15,7 +10,7 @@ public class TimeSlot extends javax.swing.JFrame {
     private String selectedTime = "";
     private javax.swing.JButton selectedTimeButton;
 
-    // <-- Put scheduleManager, slotRows, and SlotRowView right here
+   
     private ScheduleManager scheduleManager;
     private final java.util.List<SlotRowView> slotRows = new java.util.ArrayList<>();
 

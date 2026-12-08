@@ -1,4 +1,3 @@
-//package timeslots;
 
 public class Main extends javax.swing.JFrame {
 

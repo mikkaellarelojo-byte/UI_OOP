@@ -1,16 +1,19 @@
-package timeslots;
+//package timeslots;
+
+import java.io.FileWriter;
+import java.io.IOException;
+import javax.swing.JOptionPane;
+import java.io.File;
+
 public class Purpose extends javax.swing.JFrame {
 
-   
     public Purpose() {
         initComponents();
-        
-         setResizable(false);
-         
-         
+
+        setResizable(false);
+
     }
 
-    
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
@@ -44,9 +47,9 @@ public class Purpose extends javax.swing.JFrame {
             }
         });
 
-        jButton1.setBackground(new java.awt.Color(51, 153, 255));
+        jButton1.setBackground(new java.awt.Color(204, 204, 204));
         jButton1.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("Next");
         jButton1.setPreferredSize(new java.awt.Dimension(72, 29));
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -114,31 +117,41 @@ public class Purpose extends javax.swing.JFrame {
 
     private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
 
-        String[] purposes = {
-            "Get copy/ies of civil registry document/s and certification/s",
-            "For first-time Court Decrees and Legal Instruments (CDLI) request",
-            "For consultation through Public Assistance and Complaints Desk",
-            "For submission of compliance of supporting documents per PSA Feedback Form",
-            "For Delayed Registration",
-            "Mobile Application Service",
-            "Birth Registration Assistance Project",
-            "Others, specify"
-        };
-        
-                       jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(purposes));
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        ChooseRegion next = new ChooseRegion();
-         next.setVisible(true);
+
+        if (jComboBox1.getSelectedIndex() == 0) {
+
+            JOptionPane.showMessageDialog(this, "Please select a purpose!");
+            return;
+        }
+        String purpose = jComboBox1.getSelectedItem().toString();
+
+        try {
+
+            FileWriter writer = new FileWriter("Appointment.txt", true);
+
+            System.out.println(new File("Appointment.txt").getAbsolutePath());
+            writer.write("Purpose: " + purpose + "\n");
+
+            JOptionPane.showMessageDialog(this, "Purpose saved successfully!");
+
+            ChooseRegion next = new ChooseRegion();
+            next.setVisible(true);
             this.dispose();
+
+        } catch (IOException e) {
+
+            JOptionPane.showMessageDialog(this, "Error saving file!");
+
+        }
+
+
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
+
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
@@ -161,7 +174,6 @@ public class Purpose extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new Purpose().setVisible(true);

@@ -101,7 +101,7 @@ public class Requestform extends JFrame {
                 "Add another certificate"
         );
 
-        styleButton(btnAddAnother, Color.BLUE);
+        styleButton(btnAddAnother, NAVY);
 
         pnlAdd = new JPanel(
                 new FlowLayout(FlowLayout.RIGHT, 0, 10)

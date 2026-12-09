@@ -1,8 +1,7 @@
-
 package online_appointment;
 
-
 public class SlotEntry {
+
     private final String timeLabel;
     private int availableSlots;
 
@@ -35,4 +34,3 @@ public class SlotEntry {
         return availableSlots + " Available Slot";
     }
 }
-    

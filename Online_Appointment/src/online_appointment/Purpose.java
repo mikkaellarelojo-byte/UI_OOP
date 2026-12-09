@@ -4,14 +4,34 @@ import java.io.FileWriter;
 import java.io.IOException;
 import javax.swing.JOptionPane;
 import java.io.File;
+import java.util.ArrayList;
 
 public class Purpose extends javax.swing.JFrame {
 
+    //arraylist
+    ArrayList<String> purposes = new ArrayList<>();
+
+    //constructor
     public Purpose() {
         initComponents();
-
         setResizable(false);
+        setupPurposes();
+    }
 
+    private void setupPurposes() {
+        purposes.add("Get copy/ies of civil registry document/s and certification/s");
+        purposes.add("For first-time Court Decrees and Legal Instruments (CDLI) request");
+        purposes.add("For consultation through Public Assistance and Complaints Desk");
+        purposes.add("For submission of compliance of supporting documents per PSA Feedback Form");
+        purposes.add("For Delayed Registration");
+        purposes.add("Mobile Application Service");
+        purposes.add("Birth Registration Assistance Project");
+
+        jComboBox1.removeAllItems();
+        jComboBox1.addItem("-- Select Purpose --");
+        for (int i = 0; i < purposes.size(); i++) {
+            jComboBox1.addItem(purposes.get(i));
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -131,7 +151,7 @@ public class Purpose extends javax.swing.JFrame {
 
         try {
 
-            FileWriter writer = new FileWriter("Appointment.txt", true);
+            FileWriter writer = new FileWriter("Data.txt", true);
 
             System.out.println(new File("Appointment.txt").getAbsolutePath());
             writer.write("Purpose: " + purpose + "\n");

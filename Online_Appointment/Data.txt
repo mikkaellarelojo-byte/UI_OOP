@@ -1,0 +1,30 @@
+First Name: Mikka
+Middle Name: Gella
+Last Name: Relojo
+Email: mikka@gmail.com
+Mobile Number: 09605874573
+-----------------------------
+Date: 2026-12-31
+First Name: Athena
+Middle Name: Gella
+Last Name: Relojo
+Email: athena@gmail.com
+Mobile Number: 09605874573
+-----------------------------
+
+===== CERTIFICATE REQUESTS =====
+
+Certificate Type: Marriage Certificate
+Relationship: Self
+First Name: Athena
+Middle Name: Gella
+Last Name: Relojo
+-----------------------------
+
+Certificate Type: Birth Certificate
+Relationship: Self
+First Name: Xavier
+Middle Name: Zolina
+Last Name: Malic
+-----------------------------
+Date: 2026-12-30

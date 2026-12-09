@@ -20,36 +20,39 @@ public class SelectDate extends javax.swing.JFrame {
         "July", "August", "September", "October", "November", "December"
     };
 
-   public SelectDate() {
-    this(new AppointmentData());
-}
+    public SelectDate() {
+        this(new AppointmentData());
+    }
 
-public SelectDate(AppointmentData data) {
-    this.data = data;
+    public SelectDate(AppointmentData data) {
+        this.data = data;
 
-    initComponents();
-    calendarModel = new Calendar(dateModel.getYear(), dateModel.getMonth());
-    initDayButtons();
-    initMonthControls();
-}
+        initComponents();
+        calendarModel = new Calendar(dateModel.getYear(), dateModel.getMonth());
+        initDayButtons();
+        initMonthControls();
+    }
 
     private void refreshMonthView() {
 
-      pool.clear();
-    int start = calendarModel.getStartDayIndexSunToSat(), days = calendarModel.getDaysInMonth();
+        pool.clear();
+        int start = calendarModel.getStartDayIndexSunToSat(), days = calendarModel.getDaysInMonth();
 
-    for (int i = 0; i < dayButtons.size(); i++) {
-        JButton b = dayButtons.get(i);
-        int d = i - start + 1;
-        if (i < start || d > days) { b.setText(""); b.setEnabled(false); continue; }
+        for (int i = 0; i < dayButtons.size(); i++) {
+            JButton b = dayButtons.get(i);
+            int d = i - start + 1;
+            if (i < start || d > days) {
+                b.setText("");
+                b.setEnabled(false);
+                continue;
+            }
 
-        boolean ok = pool.addIfValid(LocalDate.of(dateModel.getYear(), dateModel.getMonth(), d));
-        b.setText("" + d);
-        b.setEnabled(ok);
-        b.setBackground(ok ? Color.WHITE : Color.LIGHT_GRAY);
+            boolean ok = pool.addIfValid(LocalDate.of(dateModel.getYear(), dateModel.getMonth(), d));
+            b.setText("" + d);
+            b.setEnabled(ok);
+            b.setBackground(ok ? Color.WHITE : Color.LIGHT_GRAY);
+        }
     }
-    }
-    
 
     private void syncCalendarWithModel() {
         calendarModel = new Calendar(dateModel.getYear(), dateModel.getMonth());
@@ -96,25 +99,29 @@ public SelectDate(AppointmentData data) {
         refreshMonthView();
 
     }
-    
+
     private LocalDate selectedLocalDate;
 
     private void selectDate(java.awt.event.ActionEvent evt) {
         JButton b = (JButton) evt.getSource();
-    if (!b.isEnabled() || b.getText().isEmpty()) return;
+        if (!b.isEnabled() || b.getText().isEmpty()) {
+            return;
+        }
 
-    LocalDate pick = dateModel.selectDay(Integer.parseInt(b.getText()));
-    if (!pool.contains(pick)) {
-        JOptionPane.showMessageDialog(this, "Past date not allowed (from " + pool.getMinDate() + ")");
-        return;
+        LocalDate pick = dateModel.selectDay(Integer.parseInt(b.getText()));
+        if (!pool.contains(pick)) {
+            JOptionPane.showMessageDialog(this, "Past date not allowed (from " + pool.getMinDate() + ")");
+            return;
+        }
+
+        if (selectedButton != null) {
+            selectedButton.setBackground(Color.WHITE);
+        }
+        b.setBackground(Color.DARK_GRAY);
+        selectedButton = b;
+        selectedLocalDate = pick;
+
     }
-
-    if (selectedButton != null) selectedButton.setBackground(Color.WHITE);
-    b.setBackground(Color.DARK_GRAY);
-    selectedButton = b;
-    selectedLocalDate = pick;
-
-}
 
     private void initDayButtons() {
         dayButtons.clear();
@@ -877,15 +884,15 @@ public SelectDate(AppointmentData data) {
 
     private void btn6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn6ActionPerformed
 
-    LocalDate chosen = dateModel.getSelectedDate();
-    if (chosen == null) {
-        JOptionPane.showMessageDialog(this, "Please select a date first!");
-        return;
-    }
+        LocalDate chosen = dateModel.getSelectedDate();
+        if (chosen == null) {
+            JOptionPane.showMessageDialog(this, "Please select a date first!");
+            return;
+        }
 
-    TimeSlot timeSlotFrame = new TimeSlot(chosen);
-    timeSlotFrame.setVisible(true);
-    this.dispose();
+        TimeSlot timeSlotFrame = new TimeSlot(chosen);
+        timeSlotFrame.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btn6ActionPerformed
 
     private void btn13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn13ActionPerformed
@@ -1037,7 +1044,10 @@ public SelectDate(AppointmentData data) {
             data = new AppointmentData();
         }
         data.date = selectedLocalDate.toString();
-try (java.io.FileWriter writer = new FileWriter("Appointment.txt", true)) {
+
+        
+        //file handling
+        try (java.io.FileWriter writer = new FileWriter("Data.txt", true)) {
             writer.write("Date: " + data.date + "\n");
         } catch (java.io.IOException e) {
             JOptionPane.showMessageDialog(this, "Error saving selected date!");
@@ -1051,41 +1061,15 @@ try (java.io.FileWriter writer = new FileWriter("Appointment.txt", true)) {
     }//GEN-LAST:event_btnNextActionPerformed
 
     private void cmbMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMonthActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_cmbMonthActionPerformed
 
     private void btnPrevMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrevMonthActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnPrevMonthActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new SelectDate().setVisible(true);

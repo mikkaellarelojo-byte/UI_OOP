@@ -1,11 +1,6 @@
 package online_appointment;
 import java.time.LocalDate;
 
-
-/**
- *
- * @author Matt Laurence Santos
- */
 public class TimeSlot extends javax.swing.JFrame {
 
      private AppointmentData data;

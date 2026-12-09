@@ -1,15 +1,14 @@
-
 package online_appointment;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 public class DateSelectionModel {
+
     private static final String[] MONTHS = {
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
     };
-
     private int year;
     private int month; // 1..12
     private LocalDate selectedDate;
@@ -75,5 +74,4 @@ public class DateSelectionModel {
         return selectedDate.format(formatter);
     }
 
-    
 }

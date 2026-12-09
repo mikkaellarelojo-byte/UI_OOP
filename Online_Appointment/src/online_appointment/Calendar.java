@@ -10,7 +10,6 @@ public class Calendar {
     private int year;
     private int month; // 1 = January ... 12 = December
     
-
     public Calendar(int year, int month) {
         setYearMonth(year, month);
     }

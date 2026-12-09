@@ -14,20 +14,17 @@ public class Requestform extends JFrame {
     private String requestFirstName;
     private String requestMiddleName;
     private String requestLastName;
-
     private JPanel pnlCertificates;
     private JPanel pnlAdd;
     private JScrollPane scrollCertificates;
-
     private JButton btnAddAnother;
     private JButton btnBack;
     private JButton btnNext;
 
-    private ArrayList<CertificatePanel> certificates
-            = new ArrayList<>();
+    //arraylist
+    private ArrayList<CertificatePanel> certificates = new ArrayList<>();
 
     private final Color NAVY = new Color(25, 75, 115);
-    private final Color ORANGE = new Color(205, 125, 20);
     private final Color LIGHT = new Color(248, 248, 248);
 
     private AppointmentData data;
@@ -299,7 +296,7 @@ public class Requestform extends JFrame {
             }
         }
 
-        try (FileWriter writer = new FileWriter("Appointment.txt", true)) {
+        try (FileWriter writer = new FileWriter("Data.txt", true)) {
 
             writer.write("\n===== CERTIFICATE REQUESTS =====\n");
 
@@ -327,9 +324,6 @@ public class Requestform extends JFrame {
                 writer.write("Last Name: " + lastName + "\n");
                 writer.write("-----------------------------\n");
             }
-
-          
-            
 
             if (data == null) {
                 data = new AppointmentData();
@@ -365,7 +359,7 @@ public class Requestform extends JFrame {
     // BUTTON STYLE
     private void styleButton(JButton button, Color color) {
 
-        button.setBackground(Color.LIGHT_GRAY);
+        button.setBackground(NAVY);
         button.setForeground(Color.BLACK);
 
         button.setFont(
@@ -436,7 +430,7 @@ public class Requestform extends JFrame {
             // REMOVE BUTTON
             btnRemove = new JButton("Remove Certificate");
 
-            styleButton(btnRemove, ORANGE);
+            styleButton(btnRemove, NAVY);
 
             gbc.gridx = 2;
             gbc.gridy = 0;
@@ -641,34 +635,8 @@ public class Requestform extends JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(Requestform.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(Requestform.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(Requestform.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(Requestform.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new Requestform(new AppointmentData(), null).setVisible(true);

@@ -1,13 +1,13 @@
-package timeslots;
+
 import javax.swing.*;
 import javax.swing.border.*;
 import java.awt.*;
 import java.util.ArrayList;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class Requestform extends JFrame {
 
-    private ArrayList<CertificatePanel> certificate
-            = new ArrayList<>();
     private ScheduleManager scheduleManager;
 
     private String requestFirstName;
@@ -29,20 +29,35 @@ public class Requestform extends JFrame {
     private final Color ORANGE = new Color(205, 125, 20);
     private final Color LIGHT = new Color(248, 248, 248);
 
-   public Requestform(String firstName, String middleName, String lastName, ScheduleManager scheduleManager) {
-    this.requestFirstName = firstName;
-    this.requestMiddleName = middleName;
-    this.requestLastName = lastName;
-    this.scheduleManager = scheduleManager;
-//        setTitle("Appointment System");
-        setSize(1500, 700);
+    private AppointmentData data;
 
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    public Requestform(AppointmentData data, ScheduleManager scheduleManager) {
+        this(
+                data != null && data.firstName != null ? data.firstName : "",
+                data != null && data.middleName != null ? data.middleName : "",
+                data != null && data.lastName != null ? data.lastName : "",
+                scheduleManager
+        );
+        this.data = (data != null) ? data : new AppointmentData();
+    }
+
+    public Requestform(String firstName, String middleName, String lastName, ScheduleManager scheduleManager) {
+        initComponents();
+
+        this.requestFirstName = firstName;
+        this.requestMiddleName = middleName;
+        this.requestLastName = lastName;
+        this.scheduleManager = scheduleManager;
+
+        setSize(1500, 700);
         setResizable(false);
+
+        getContentPane().removeAll();
+        getContentPane().setLayout(new BorderLayout());
 
         // Main Background
         JPanel background = new JPanel(new GridBagLayout());
-        background.setBackground(new Color(190, 219, 255));
+        background.setBackground(new Color(194, 209, 220));
 
         // Main Content
         JPanel mainPanel = new JPanel(new BorderLayout(0, 20));
@@ -67,6 +82,7 @@ public class Requestform extends JFrame {
         );
 
         mainPanel.add(lblInstruction, BorderLayout.NORTH);
+
         // Certificate Container
         pnlCertificates = new JPanel();
 
@@ -79,7 +95,7 @@ public class Requestform extends JFrame {
                 new EmptyBorder(5, 5, 5, 5)
         );
 
-        // Add Another  nga Button
+        // Add Another Button
         btnAddAnother = new JButton(
                 "Add another certificate"
         );
@@ -130,7 +146,7 @@ public class Requestform extends JFrame {
                 new BorderLayout()
         );
 
-        navigationPanel.setBackground(new Color(190, 219, 255));
+        navigationPanel.setBackground(Color.WHITE);
         navigationPanel.setBorder(
                 new EmptyBorder(5, 0, 0, 0)
         );
@@ -150,28 +166,25 @@ public class Requestform extends JFrame {
 
         background.add(mainPanel, gbc);
 
-        add(background);
+        getContentPane().add(background, BorderLayout.CENTER);
+        revalidate();
+        repaint();
 
         // Add Button Row to Scroll Content
         pnlCertificates.add(pnlAdd);
 
-        // First Certificate
         addCertificate();
 
         // Button Actions
         btnAddAnother.addActionListener(e -> addCertificate());
 
         btnBack.addActionListener(e -> {
-    new SelectDate().setVisible(true);
-    dispose();
-});
+            PersonalInfo back = new PersonalInfo(data, scheduleManager);
+            back.setVisible(true);
+            dispose();
+        });
 
         btnNext.addActionListener(e -> validateCertificates());
-
-    }
-
-    public Requestform() {
-        this("", "", "", null);
     }
 
     // ADD CERTIFICATE
@@ -248,9 +261,9 @@ public class Requestform extends JFrame {
         }
     }
 
-    // VALIDATE CERTIFICATES
     private void validateCertificates() {
 
+        // CHECK IF ALL CERTIFICATE INFORMATION IS COMPLETE
         for (CertificatePanel panel : certificates) {
 
             if (panel.cmbType.getSelectedIndex() == 0) {
@@ -285,24 +298,76 @@ public class Requestform extends JFrame {
             }
         }
 
-        JOptionPane.showMessageDialog(
-                this,
-                "Certificate information completed!"
-        );
+        try (FileWriter writer = new FileWriter("Appointment.txt", true)) {
 
-       // Replace lines 290-293 in Requestform.java with your target next frame:
-SelectDate next = new SelectDate();
-next.setVisible(true);
-this.dispose();
-// next.setVisible(true);
-this.dispose();
+            writer.write("\n===== CERTIFICATE REQUESTS =====\n");
+
+            for (CertificatePanel panel : certificates) {
+
+                String certificateType
+                        = panel.cmbType.getSelectedItem().toString();
+
+                String relationship
+                        = panel.cmbRelationship.getSelectedItem().toString();
+
+                String firstName
+                        = panel.txtFirstName.getText().trim();
+
+                String middleName
+                        = panel.txtMiddleName.getText().trim();
+
+                String lastName
+                        = panel.txtLastName.getText().trim();
+
+                writer.write("\nCertificate Type: " + certificateType + "\n");
+                writer.write("Relationship: " + relationship + "\n");
+                writer.write("First Name: " + firstName + "\n");
+                writer.write("Middle Name: " + middleName + "\n");
+                writer.write("Last Name: " + lastName + "\n");
+                writer.write("-----------------------------\n");
+            }
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Certificate information saved successfully!"
+            );
+
+            if (data == null) {
+                data = new AppointmentData();
+            }
+
+            data.cert1 = "";
+            data.cert2 = "";
+            data.cert3 = "";
+
+            if (certificates.size() > 0) {
+                data.cert1 = certificates.get(0).getSelectedCertificate();
+            }
+            if (certificates.size() > 1) {
+                data.cert2 = certificates.get(1).getSelectedCertificate();
+            }
+            if (certificates.size() > 2) {
+                data.cert3 = certificates.get(2).getSelectedCertificate();
+            }
+
+            SelectDate next = new SelectDate(data);
+            next.setVisible(true);
+            this.dispose();
+
+        } catch (IOException e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error saving certificate information!"
+            );
+        }
     }
 
     // BUTTON STYLE
     private void styleButton(JButton button, Color color) {
 
-        button.setBackground(color);
-        button.setForeground(Color.WHITE);
+        button.setBackground(Color.LIGHT_GRAY);
+        button.setForeground(Color.BLACK);
 
         button.setFont(
                 new Font("Serif", Font.BOLD, 15)
@@ -310,7 +375,7 @@ this.dispose();
 
         button.setFocusPainted(false);
         button.setBorder(
-                new EmptyBorder(8, 18, 8, 18) //certigkfvjdvfn
+                new EmptyBorder(8, 18, 8, 18)
         );
 
         button.setCursor(
@@ -492,6 +557,11 @@ this.dispose();
             setAlignmentX(Component.LEFT_ALIGNMENT);
         }
 
+        String getSelectedCertificate() {
+            Object selected = cmbType.getSelectedItem();
+            return selected != null ? selected.toString() : "";
+        }
+
         private JLabel createLabel(String text) {
 
             JLabel label = new JLabel(text);
@@ -517,7 +587,6 @@ this.dispose();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
 
         jLabel4.setText("jLabel4");
 
@@ -541,29 +610,19 @@ this.dispose();
 
         jScrollPane1.setViewportView(jPanel2);
 
-        jLabel1.setBackground(new java.awt.Color(204, 204, 204));
-        jLabel1.setFont(new java.awt.Font("Bell MT", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 0, 153));
-        jLabel1.setText("            Please enter the certificates you are requesting for.");
-        jLabel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 153), 2, true));
-
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap(187, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1125, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1125, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1125, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(188, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(59, Short.MAX_VALUE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addContainerGap(115, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 514, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(83, 83, 83))
         );
@@ -612,13 +671,12 @@ this.dispose();
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new Requestform().setVisible(true);
+                new Requestform(new AppointmentData(), null).setVisible(true);
             }
         });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;

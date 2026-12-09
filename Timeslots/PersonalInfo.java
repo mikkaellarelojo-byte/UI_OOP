@@ -1,18 +1,27 @@
-package timeslots;
+
 import javax.swing.JOptionPane;
 import java.awt.Color;
-
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class PersonalInfo extends javax.swing.JFrame {
+    
+    private AppointmentData data = new AppointmentData();
+private ScheduleManager scheduleManager;
 
     
-    public PersonalInfo() {
-        initComponents();
-        
-        btnNext.setEnabled(false);
-         
-       
+   public PersonalInfo() {
+    initComponents();
+}
+
+public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
+    initComponents();
+    if (data != null) {
+        this.data = data;
     }
+    this.scheduleManager = scheduleManager;
+    btnNext.setEnabled(chkAgreement.isSelected());
+}
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -109,9 +118,9 @@ public class PersonalInfo extends javax.swing.JFrame {
             }
         });
 
-        jButton1.setBackground(new java.awt.Color(51, 153, 255));
+        jButton1.setBackground(new java.awt.Color(204, 204, 204));
         jButton1.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("Back");
         jButton1.setPreferredSize(new java.awt.Dimension(72, 29));
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -120,9 +129,9 @@ public class PersonalInfo extends javax.swing.JFrame {
             }
         });
 
-        btnNext.setBackground(new java.awt.Color(51, 153, 255));
+        btnNext.setBackground(new java.awt.Color(204, 204, 204));
         btnNext.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
-        btnNext.setForeground(new java.awt.Color(255, 255, 255));
+        btnNext.setForeground(new java.awt.Color(0, 0, 0));
         btnNext.setText("Next");
         btnNext.setPreferredSize(new java.awt.Dimension(72, 29));
         btnNext.addActionListener(new java.awt.event.ActionListener() {
@@ -145,26 +154,24 @@ public class PersonalInfo extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(74, 74, 74)
-                .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 1231, Short.MAX_VALUE)
-                .addComponent(btnNext, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(51, 51, 51))
-            .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(85, 85, 85)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(chkAgreement, javax.swing.GroupLayout.PREFERRED_SIZE, 1320, Short.MAX_VALUE)
-                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtMobileNumber, javax.swing.GroupLayout.DEFAULT_SIZE, 1320, Short.MAX_VALUE)
-                    .addComponent(txtEmail)
-                    .addComponent(txtLastName)
-                    .addComponent(txtMiddleName)
-                    .addComponent(txtFirstName))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnNext, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(chkAgreement, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 1320, Short.MAX_VALUE)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtMobileNumber, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 1320, Short.MAX_VALUE)
+                    .addComponent(txtEmail, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtLastName, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtMiddleName, javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtFirstName, javax.swing.GroupLayout.Alignment.LEADING))
+                .addContainerGap(95, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -213,11 +220,11 @@ public class PersonalInfo extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtFirstNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtFirstNameActionPerformed
-        
+
     }//GEN-LAST:event_txtFirstNameActionPerformed
 
     private void txtMiddleNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMiddleNameActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_txtMiddleNameActionPerformed
 
     private void txtLastNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLastNameActionPerformed
@@ -234,107 +241,117 @@ public class PersonalInfo extends javax.swing.JFrame {
 
     // BACK BUTTON
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-          ChooseRegion back = new ChooseRegion ();
-         back.setVisible(true);
-            this.dispose();
+        ChooseRegion back = new ChooseRegion();
+        back.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     //NEXT BUTTON
     private void btnNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextActionPerformed
+
+        String firstName = txtFirstName.getText().trim();
+        String middleName = txtMiddleName.getText().trim();
+        String lastName = txtLastName.getText().trim();
+        String email = txtEmail.getText().trim();
+        String mobile = txtMobileNumber.getText().trim();
+
+        // Regex for last,firs
+        String nameRegex = "^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$";
+        String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+        String mobileRegex = "^(09\\d{9}|\\+639\\d{9})$";
+
+        boolean valid = true;
+
+        if (!firstName.matches(nameRegex)) {
+            txtFirstName.setForeground(Color.RED);
+            valid = false;
+        } else {
+            txtFirstName.setForeground(Color.BLACK);
+        }
+
+        if (!middleName.matches(nameRegex)) {
+            txtMiddleName.setForeground(Color.RED);
+            valid = false;
+        } else {
+            txtMiddleName.setForeground(Color.BLACK);
+        }
+
+        if (!lastName.matches(nameRegex)) {
+            txtLastName.setForeground(Color.RED);
+            valid = false;
+        } else {
+            txtLastName.setForeground(Color.BLACK);
+        }
+
+        if (!email.matches(emailRegex)) {
+            txtEmail.setForeground(Color.RED);
+            valid = false;
+        } else {
+            txtEmail.setForeground(Color.BLACK);
+        }
+
+        if (!mobile.matches(mobileRegex)) {
+            txtMobileNumber.setForeground(Color.RED);
+            valid = false;
+        } else {
+            txtMobileNumber.setForeground(Color.BLACK);
+        }
+
+        if (!valid) {
+            JOptionPane.showMessageDialog(this,
+                    "Please check your information!",
+                    "Invalid Information",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
         
-            String firstName = txtFirstName.getText().trim();
-            String middleName = txtMiddleName.getText().trim();
-            String lastName = txtLastName.getText().trim();
-            String email = txtEmail.getText().trim();
-            String mobile = txtMobileNumber.getText().trim();
-            
-            
-            // REGEX PARA SA INPUT
-            
-            String nameRegex = "^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$"; // for first name, last name, middle name
-            String emailRegex ="^[A-Za-z0-9._%+-]+@[A-za-z0-9.-]+\\.[A-Za-z]{2,}$";
-            String mobileRegex = "^(09\\d{9}|\\+639\\d{9})$";
-            
-            boolean valid =true;
-            
-            
-            // first anme
-            if (!firstName.matches(nameRegex)){
-                txtFirstName.setForeground(Color.RED);
-                valid = false;
-            } else {
-                txtFirstName.setForeground(Color.BLACK);
-            }
-           
-            //Middle name
-            if (!middleName.matches(nameRegex)){
-                txtMiddleName.setForeground(Color.RED);
-                valid = false;
-            } else {
-                txtMiddleName.setForeground(Color.BLACK);
-            }
-           
-            
-            if (!lastName.matches(nameRegex)){
-                txtLastName.setForeground(Color.RED);
-                valid = false;
-            }else {
-                txtLastName.setForeground(Color.BLACK);
-            }
-            
-            if (!email.matches(emailRegex)){
-                txtEmail.setForeground(Color.RED);
-                valid = false;
-            }else {
-                txtEmail.setForeground(Color.BLACK);
-            }
-            
-            if (!mobile.matches(mobileRegex)){
-                txtMobileNumber.setForeground(Color.RED);
-                valid = false;
-            }else {
-                txtMobileNumber.setForeground(Color.BLACK);
-            }
-            
-            if (!valid){
-                JOptionPane.showMessageDialog(this,
-                        "Please Check you Information",
-                        "Invalid Infromation",
-                         JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            
-            String FirstName = txtFirstName.getText();
-            String MiddleName = txtMiddleName.getText();
-            String LastName = txtLastName.getText();
-            
-            Requestform next = new Requestform(
-    FirstName,
-    MiddleName,
-    LastName,
-    null
-);
+        data.firstName = firstName;
+        data.middleName = middleName;
+        data.lastName = lastName;
+        data.email = email;
+        data.mobileNumber = mobile;
+
+        
+        try {
+
+            FileWriter writer = new FileWriter("Appointment.txt", true);
+
+            writer.write("First Name: " + firstName + "\n");
+            writer.write("Middle Name: " + middleName + "\n");
+            writer.write("Last Name: " + lastName + "\n");
+            writer.write("Email: " + email + "\n");
+            writer.write("Mobile Number: " + mobile + "\n");
+            writer.write("-----------------------------\n");
+
+            writer.close();
+
+            JOptionPane.showMessageDialog(this,
+                    "Personal information saved successfully!");
+
+            Requestform next = new Requestform(data, scheduleManager);
             next.setVisible(true);
             this.dispose();
-//            
-//           
+        } catch (IOException e) {
+
+            JOptionPane.showMessageDialog(this,
+                    "Error saving personal information!");
+
+        }
+
     }//GEN-LAST:event_btnNextActionPerformed
 
     private void chkAgreementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkAgreementActionPerformed
-       if (chkAgreement.isSelected()){
-           btnNext.setEnabled(true);
-       }else {
-           btnNext.setEnabled(false);
-       }
-       
-      
+        if (chkAgreement.isSelected()) {
+            btnNext.setEnabled(true);
+        } else {
+            btnNext.setEnabled(false);
+        }
+
+
     }//GEN-LAST:event_chkAgreementActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
+      
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
@@ -357,7 +374,6 @@ public class PersonalInfo extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new PersonalInfo().setVisible(true);
@@ -382,5 +398,4 @@ public class PersonalInfo extends javax.swing.JFrame {
     private javax.swing.JTextField txtMobileNumber;
     // End of variables declaration//GEN-END:variables
 
-    
 }

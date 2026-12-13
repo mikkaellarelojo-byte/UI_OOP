@@ -1,11 +1,6 @@
 package online_appointment;
-
 import java.time.LocalDate;
 
-/**
- *
- * @author Matt Laurence Santos
- */
 public class TimeSlot extends javax.swing.JFrame {
 
     private AppointmentData data;
@@ -16,6 +11,8 @@ public class TimeSlot extends javax.swing.JFrame {
 
     public TimeSlot() { //Constructor
         this(LocalDate.now(), new AppointmentData());
+        setResizable(false);
+        
     }
 
     private ScheduleManager scheduleManager;
@@ -65,26 +62,30 @@ public class TimeSlot extends javax.swing.JFrame {
     }
 
     private void initSchedule(java.time.LocalDate date) {
-        scheduleManager = new ScheduleManager(date);
-        slotRows.clear();
+       this.selectedDate = date;
+    // Reuses existing counts if this exact year-month-day was already visited/booked
+ 
+        
 
         // MGA FUNCTION IT BUTTONS IF SIIN SANDA NAKA ASSIGN
         slotRows.add(new TimeSlotRow(jButton2, jLabel3)); // 7:00 AM
         slotRows.add(new TimeSlotRow(jButton1, jLabel4)); // 8:00 AM
-        slotRows.add(new TimeSlotRow(jButton3, jLabel5)); // 9:00 AM
-        slotRows.add(new TimeSlotRow(jButton7, jLabel6)); // 10:00 AM
-        slotRows.add(new TimeSlotRow(jButton5, jLabel9)); // 11:00 AM
-        slotRows.add(new TimeSlotRow(jButton6, jLabel7)); // 12:00 PM
-        slotRows.add(new TimeSlotRow(jButton8, jLabel10)); // 1:00 PM
-        slotRows.add(new TimeSlotRow(jButton9, jLabel11)); // 2:00 PM
-
+        slotRows.add(new TimeSlotRow(jButton4, jLabel5)); // 9:00 AM
+        slotRows.add(new TimeSlotRow(jButton3, jLabel4)); // 10:00 AM
+        slotRows.add(new TimeSlotRow(jButton7, jLabel9)); // 11:00 AM
+        slotRows.add(new TimeSlotRow(jButton5, jLabel7)); // 12:00 PM
+        slotRows.add(new TimeSlotRow(jButton6, jLabel8)); // 1:00 PM
+        slotRows.add(new TimeSlotRow(jButton8, jLabel10)); // 2:00 PM
+        slotRows.add(new TimeSlotRow(jButton9, jLabel11)); // 3:00 PM
+        slotRows.add(new TimeSlotRow(jButton12, jLabel12)); // 4:00 PM
+        
         refreshView();
 
     }
 
     private void refreshView() { //Method
         if (scheduleManager == null) {
-            return;
+            return; 
         }
 
         jLabel2.setText(scheduleManager.getFormattedActiveDate());
@@ -106,10 +107,10 @@ public class TimeSlot extends javax.swing.JFrame {
 
         selectedTime = timeText;
         if (selectedTimeButton != null) {
-            selectedTimeButton.setBackground(new java.awt.Color(255, 255, 255));
+            selectedTimeButton.setBackground(new java.awt.Color(145, 184, 197));
         }
         selectedTimeButton = clickedButton;
-        selectedTimeButton.setBackground(new java.awt.Color(145, 184, 197));
+        selectedTimeButton.setBackground(new java.awt.Color(255,255,255));
 
     }
 
@@ -149,6 +150,9 @@ public class TimeSlot extends javax.swing.JFrame {
         jLabel11 = new javax.swing.JLabel();
         jButton10 = new javax.swing.JButton();
         jButton11 = new javax.swing.JButton();
+        jPanel11 = new javax.swing.JPanel();
+        jButton12 = new javax.swing.JButton();
+        jLabel12 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Online Appointment System");
@@ -167,7 +171,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(194, 209, 220));
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton2.setBackground(new java.awt.Color(255, 255, 255));
+        jButton2.setBackground(new java.awt.Color(145, 184, 197));
         jButton2.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton2.setForeground(new java.awt.Color(0, 0, 0));
         jButton2.setText("7:00 AM");
@@ -205,7 +209,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(194, 209, 220));
         jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton1.setBackground(new java.awt.Color(255, 255, 255));
+        jButton1.setBackground(new java.awt.Color(145, 184, 197));
         jButton1.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton1.setForeground(new java.awt.Color(0, 0, 0));
         jButton1.setText("8:00 AM");
@@ -243,7 +247,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel5.setBackground(new java.awt.Color(194, 209, 220));
         jPanel5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton4.setBackground(new java.awt.Color(255, 255, 255));
+        jButton4.setBackground(new java.awt.Color(145, 184, 197));
         jButton4.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton4.setForeground(new java.awt.Color(0, 0, 0));
         jButton4.setText("9:00 AM");
@@ -281,7 +285,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel4.setBackground(new java.awt.Color(194, 209, 220));
         jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton3.setBackground(new java.awt.Color(255, 255, 255));
+        jButton3.setBackground(new java.awt.Color(145, 184, 197));
         jButton3.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton3.setForeground(new java.awt.Color(0, 0, 0));
         jButton3.setText("10:00 AM");
@@ -319,7 +323,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel6.setBackground(new java.awt.Color(194, 209, 220));
         jPanel6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton5.setBackground(new java.awt.Color(255, 255, 255));
+        jButton5.setBackground(new java.awt.Color(145, 184, 197));
         jButton5.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton5.setForeground(new java.awt.Color(0, 0, 0));
         jButton5.setText("12:00 PM");
@@ -340,7 +344,7 @@ public class TimeSlot extends javax.swing.JFrame {
             .addGroup(jPanel6Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(jButton5, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 318, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 332, Short.MAX_VALUE)
                 .addComponent(jLabel7)
                 .addGap(85, 85, 85))
         );
@@ -357,7 +361,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel7.setBackground(new java.awt.Color(194, 209, 220));
         jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton6.setBackground(new java.awt.Color(255, 255, 255));
+        jButton6.setBackground(new java.awt.Color(145, 184, 197));
         jButton6.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton6.setForeground(new java.awt.Color(0, 0, 0));
         jButton6.setText("1:00 PM");
@@ -378,7 +382,7 @@ public class TimeSlot extends javax.swing.JFrame {
             .addGroup(jPanel7Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 318, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 332, Short.MAX_VALUE)
                 .addComponent(jLabel8)
                 .addGap(85, 85, 85))
         );
@@ -395,7 +399,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel8.setBackground(new java.awt.Color(194, 209, 220));
         jPanel8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton7.setBackground(new java.awt.Color(255, 255, 255));
+        jButton7.setBackground(new java.awt.Color(145, 184, 197));
         jButton7.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton7.setForeground(new java.awt.Color(0, 0, 0));
         jButton7.setText("11:00 AM");
@@ -416,7 +420,7 @@ public class TimeSlot extends javax.swing.JFrame {
             .addGroup(jPanel8Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 318, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 332, Short.MAX_VALUE)
                 .addComponent(jLabel9)
                 .addGap(85, 85, 85))
         );
@@ -433,7 +437,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel9.setBackground(new java.awt.Color(194, 209, 220));
         jPanel9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton8.setBackground(new java.awt.Color(255, 255, 255));
+        jButton8.setBackground(new java.awt.Color(145, 184, 197));
         jButton8.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton8.setForeground(new java.awt.Color(0, 0, 0));
         jButton8.setText("2:00 PM");
@@ -454,7 +458,7 @@ public class TimeSlot extends javax.swing.JFrame {
             .addGroup(jPanel9Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 318, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 332, Short.MAX_VALUE)
                 .addComponent(jLabel10)
                 .addGap(85, 85, 85))
         );
@@ -471,7 +475,7 @@ public class TimeSlot extends javax.swing.JFrame {
         jPanel10.setBackground(new java.awt.Color(194, 209, 220));
         jPanel10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
 
-        jButton9.setBackground(new java.awt.Color(255, 255, 255));
+        jButton9.setBackground(new java.awt.Color(145, 184, 197));
         jButton9.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
         jButton9.setForeground(new java.awt.Color(0, 0, 0));
         jButton9.setText("3:00 PM");
@@ -492,14 +496,14 @@ public class TimeSlot extends javax.swing.JFrame {
             .addGroup(jPanel10Layout.createSequentialGroup()
                 .addGap(18, 18, 18)
                 .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 318, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 332, Short.MAX_VALUE)
                 .addComponent(jLabel11)
                 .addGap(85, 85, 85))
         );
         jPanel10Layout.setVerticalGroup(
             jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel10Layout.createSequentialGroup()
-                .addContainerGap(10, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton9)
                     .addComponent(jLabel11))
@@ -526,6 +530,44 @@ public class TimeSlot extends javax.swing.JFrame {
             }
         });
 
+        jPanel11.setBackground(new java.awt.Color(194, 209, 220));
+        jPanel11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(102, 102, 102)));
+
+        jButton12.setBackground(new java.awt.Color(145, 184, 197));
+        jButton12.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
+        jButton12.setForeground(new java.awt.Color(0, 0, 0));
+        jButton12.setText("4:00 PM");
+        jButton12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton12ActionPerformed(evt);
+            }
+        });
+
+        jLabel12.setFont(new java.awt.Font("Bell MT", 1, 18)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel12.setText("5 Available Slot");
+
+        javax.swing.GroupLayout jPanel11Layout = new javax.swing.GroupLayout(jPanel11);
+        jPanel11.setLayout(jPanel11Layout);
+        jPanel11Layout.setHorizontalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel11Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 332, Short.MAX_VALUE)
+                .addComponent(jLabel12)
+                .addGap(85, 85, 85))
+        );
+        jPanel11Layout.setVerticalGroup(
+            jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel11Layout.createSequentialGroup()
+                .addContainerGap(10, Short.MAX_VALUE)
+                .addGroup(jPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jButton12)
+                    .addComponent(jLabel12))
+                .addContainerGap())
+        );
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -549,14 +591,15 @@ public class TimeSlot extends javax.swing.JFrame {
                             .addComponent(jPanel7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jPanel8, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jPanel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(jPanel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel11, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(521, 521, 521)
                         .addComponent(jLabel1))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(605, 605, 605)
                         .addComponent(jLabel2)))
-                .addContainerGap(392, Short.MAX_VALUE))
+                .addContainerGap(348, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -565,7 +608,7 @@ public class TimeSlot extends javax.swing.JFrame {
                 .addComponent(jLabel1)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
-                .addGap(42, 42, 42)
+                .addGap(18, 18, 18)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -583,22 +626,30 @@ public class TimeSlot extends javax.swing.JFrame {
                 .addComponent(jPanel9, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel10, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27)
+                .addGap(5, 5, 5)
+                .addComponent(jPanel11, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton10)
                     .addComponent(jButton11))
-                .addContainerGap(21, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGap(24, 24, 24))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
@@ -642,12 +693,12 @@ public class TimeSlot extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
-        new GoBackAction().run();
+         new GoBackAction().run();
     }//GEN-LAST:event_jButton11ActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
 
-        new NextStepAction().run();
+         new NextStepAction().run();
     }
 
     private abstract class FrameAction {
@@ -708,7 +759,7 @@ public class TimeSlot extends javax.swing.JFrame {
 
             data.time = selectedTime;
 
-            try (java.io.FileWriter writer = new java.io.FileWriter("Appointment.txt", true)) {
+            try (java.io.FileWriter writer = new java.io.FileWriter("DataFile.txt", true)) {
                 writer.write("Time: " + data.time + "\n\n");
             } catch (java.io.IOException e) {
                 alert("Error saving selected time!");
@@ -719,6 +770,10 @@ public class TimeSlot extends javax.swing.JFrame {
 
         }
     }//GEN-LAST:event_jButton10ActionPerformed
+
+    private void jButton12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton12ActionPerformed
+      handleSlotClick(jButton12);
+    }//GEN-LAST:event_jButton12ActionPerformed
 
     public static void main(String args[]) {
 
@@ -755,6 +810,7 @@ public class TimeSlot extends javax.swing.JFrame {
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton10;
     private javax.swing.JButton jButton11;
+    private javax.swing.JButton jButton12;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
@@ -766,6 +822,7 @@ public class TimeSlot extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -776,6 +833,7 @@ public class TimeSlot extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;

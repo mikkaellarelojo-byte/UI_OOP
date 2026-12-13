@@ -9,11 +9,13 @@ public class ChooseRegion extends javax.swing.JFrame {
     private AppointmentData data = new AppointmentData();
     private ScheduleManager scheduleManager;
 
+    //constructor
     public ChooseRegion() {
 
         initComponents();
 
         setSize(1500, 700);
+        setResizable(false);
 
         instructionsEditor.setContentType("text/html");
         instructionsEditor.setEditable(false);
@@ -125,7 +127,6 @@ public class ChooseRegion extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Bell MT", 1, 24)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 102));
         jLabel1.setText("Please specify the PSA Civil Registry System Outlet where you want to set an appointment.");
-        jLabel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 102), 3, true));
 
         jPanel2.setBackground(new java.awt.Color(194, 209, 220));
         jPanel2.setPreferredSize(new java.awt.Dimension(1227, 219));
@@ -292,11 +293,10 @@ public class ChooseRegion extends javax.swing.JFrame {
         data.outlet = outlet;
 
         try {
-            FileWriter writer = new FileWriter("Appointment.txt", true);
+            FileWriter writer = new FileWriter("DataFIle.txt", true);
 
             writer.write("Region: " + region + "\n");
             writer.write("Outlet: " + outlet + "\n");
-
 
             PersonalInfo next = new PersonalInfo(data, scheduleManager);
             next.setVisible(true);
@@ -313,7 +313,7 @@ public class ChooseRegion extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBox1ActionPerformed
 
     private void jComboBox2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox2ActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_jComboBox2ActionPerformed
 
     private void jComboBox1ItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_jComboBox1ItemStateChanged
@@ -524,7 +524,6 @@ public class ChooseRegion extends javax.swing.JFrame {
 
     }
 
-// Helper method for adding outlets
     private void addOutlets(String... outlets) {
 
         for (String outlet : outlets) {
@@ -540,30 +539,7 @@ public class ChooseRegion extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBox2ItemStateChanged
 
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(ChooseRegion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(ChooseRegion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(ChooseRegion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(ChooseRegion.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new ChooseRegion().setVisible(true);

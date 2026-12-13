@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 
 public class SelectDate extends javax.swing.JFrame {
 
+
     private AppointmentData data;
     private DatePool pool = new DatePool(new DateRule(LocalDate.of(2026, 12, 11)));
     private DateSelectionModel dateModel = new DateSelectionModel(2026, 12);
@@ -24,6 +25,7 @@ public class SelectDate extends javax.swing.JFrame {
 
    public SelectDate() {
     this(new AppointmentData());
+    setResizable(false);
 }
 
 public SelectDate(AppointmentData data) {
@@ -135,6 +137,7 @@ public SelectDate(AppointmentData data) {
                 btn27, btn28, btn29, btn30, btn31, jButton45, jButton25
         );
     }
+
 
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -805,10 +808,9 @@ public SelectDate(AppointmentData data) {
                 .addContainerGap(50, Short.MAX_VALUE))
         );
 
-        jLabel1.setFont(new java.awt.Font("Bell MT", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Bell MT", 1, 36)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 102));
         jLabel1.setText("Please select your preferred date and time for appointment.");
-        jLabel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 102), 2, true));
 
         btnNext.setBackground(new java.awt.Color(255, 255, 255));
         btnNext.setFont(new java.awt.Font("Bell MT", 0, 18)); // NOI18N
@@ -835,8 +837,8 @@ public SelectDate(AppointmentData data) {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(174, 174, 174)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGap(178, 178, 178)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 1166, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                         .addGroup(jPanel1Layout.createSequentialGroup()
@@ -844,14 +846,14 @@ public SelectDate(AppointmentData data) {
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnNext))
                         .addComponent(jPanel2, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(160, Short.MAX_VALUE))
+                .addContainerGap(156, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(70, 70, 70)
+                .addGap(60, 60, 60)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
+                .addGap(28, 28, 28)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 61, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -880,15 +882,15 @@ public SelectDate(AppointmentData data) {
 
     private void btn6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn6ActionPerformed
 
-    LocalDate chosen = dateModel.getSelectedDate();
-    if (chosen == null) {
-        JOptionPane.showMessageDialog(this, "Please select a date first!");
-        return;
-    }
+      LocalDate chosen = dateModel.getSelectedDate();
+        if (chosen == null) {
+            JOptionPane.showMessageDialog(this, "Please select a date first!");
+            return;
+        }
 
-    TimeSlot timeSlotFrame = new TimeSlot(chosen);
-    timeSlotFrame.setVisible(true);
-    this.dispose();
+        TimeSlot timeSlotFrame = new TimeSlot(chosen);
+        timeSlotFrame.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_btn6ActionPerformed
 
     private void btn13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn13ActionPerformed
@@ -1024,14 +1026,14 @@ public SelectDate(AppointmentData data) {
     }//GEN-LAST:event_jButton45ActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
-        SelectDate back = new SelectDate(this.data);
+          SelectDate back = new SelectDate(this.data);
 
         back.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
     private void btnNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextActionPerformed
-        if (selectedLocalDate == null) {
+      if (selectedLocalDate == null) {
             JOptionPane.showMessageDialog(this, "Please select a date first.");
             return;
         }
@@ -1040,8 +1042,9 @@ public SelectDate(AppointmentData data) {
             data = new AppointmentData();
         }
         data.date = selectedLocalDate.toString();
-try (java.io.FileWriter writer = new FileWriter("Appointment.txt", true)) {
+try (java.io.FileWriter writer = new FileWriter("DataFIle.txt", true)) {
             writer.write("Date: " + data.date + "\n");
+            writer.write("=======================\n");
         } catch (java.io.IOException e) {
             JOptionPane.showMessageDialog(this, "Error saving selected date!");
         }
@@ -1051,44 +1054,19 @@ try (java.io.FileWriter writer = new FileWriter("Appointment.txt", true)) {
         next.setVisible(true);
         this.dispose();
 
+
     }//GEN-LAST:event_btnNextActionPerformed
 
     private void cmbMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbMonthActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_cmbMonthActionPerformed
 
     private void btnPrevMonthActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrevMonthActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnPrevMonthActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(SelectDate.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
 
-        /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new SelectDate().setVisible(true);

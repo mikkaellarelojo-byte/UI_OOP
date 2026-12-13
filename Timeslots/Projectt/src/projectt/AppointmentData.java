@@ -1,5 +1,7 @@
 package online_appointment;
+
 public class AppointmentData {
+
     public String firstName = "";
     public String middleName = "";
     public String lastName = "";

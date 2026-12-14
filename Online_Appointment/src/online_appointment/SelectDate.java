@@ -22,15 +22,18 @@ public class SelectDate extends javax.swing.JFrame {
 
     public SelectDate() {
         this(new AppointmentData());
+        setLocationRelativeTo(null);
     }
+   
 
     public SelectDate(AppointmentData data) {
         this.data = data;
-
+        setLocationRelativeTo(null);
         initComponents();
         calendarModel = new Calendar(dateModel.getYear(), dateModel.getMonth());
         initDayButtons();
         initMonthControls();
+        setLocationRelativeTo(null);
     }
 
     private void refreshMonthView() {
@@ -1045,7 +1048,6 @@ public class SelectDate extends javax.swing.JFrame {
         }
         data.date = selectedLocalDate.toString();
 
-        
         //file handling
         try (java.io.FileWriter writer = new FileWriter("Data.txt", true)) {
             writer.write("Date: " + data.date + "\n");
@@ -1055,6 +1057,7 @@ public class SelectDate extends javax.swing.JFrame {
 
         // 2. Then open TimeSlot
         TimeSlot next = new TimeSlot(selectedLocalDate, data);
+        setLocationRelativeTo(null);
         next.setVisible(true);
         this.dispose();
 

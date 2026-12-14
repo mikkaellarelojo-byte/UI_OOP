@@ -16,6 +16,7 @@ public class Purpose extends javax.swing.JFrame {
         initComponents();
         setResizable(false);
         setupPurposes();
+        setLocationRelativeTo(null);
     }
 
     private void setupPurposes() {

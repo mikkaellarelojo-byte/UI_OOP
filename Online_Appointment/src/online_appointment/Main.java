@@ -4,7 +4,7 @@ public class Main extends javax.swing.JFrame {
 
     public Main() {
         initComponents();
-
+        setLocationRelativeTo(null);
         setResizable(false);
 
     }
@@ -37,7 +37,7 @@ public class Main extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Bell MT", 1, 50)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 0, 102));
-        jLabel1.setText("Civil Registration Service Appointment System");
+        jLabel1.setText("Civil Service Registration Appointment System");
 
         jLabel2.setFont(new java.awt.Font("Bahnschrift", 1, 30)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(51, 51, 51));

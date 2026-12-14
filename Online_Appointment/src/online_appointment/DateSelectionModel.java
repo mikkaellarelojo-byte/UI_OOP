@@ -2,7 +2,6 @@ package online_appointment;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-
 public class DateSelectionModel {
 
     private static final String[] MONTHS = {

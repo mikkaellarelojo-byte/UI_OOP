@@ -1,7 +1,7 @@
 package online_appointment;
 
 import javax.swing.JOptionPane;
-import java.awt.Color;
+
 import java.io.FileWriter;
 import java.io.IOException;
 
@@ -14,6 +14,8 @@ private ScheduleManager scheduleManager;
     
    public PersonalInfo() {
     initComponents();
+    initCustomSetup();
+ 
 }
 
 public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
@@ -23,6 +25,12 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
     }
     this.scheduleManager = scheduleManager;
     btnNext.setEnabled(chkAgreement.isSelected());
+    initCustomSetup();
+}
+
+private void initCustomSetup() {
+    setLocationRelativeTo(null);
+    setupLiveValidation();
 }
 
     @SuppressWarnings("unchecked")
@@ -59,7 +67,7 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
         txtFirstName.setBackground(new java.awt.Color(255, 255, 255));
         txtFirstName.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtFirstName.setForeground(new java.awt.Color(51, 51, 51));
-        txtFirstName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102), 2));
+        txtFirstName.setBorder(null);
         txtFirstName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtFirstNameActionPerformed(evt);
@@ -85,7 +93,7 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
         txtMiddleName.setBackground(new java.awt.Color(255, 255, 255));
         txtMiddleName.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtMiddleName.setForeground(new java.awt.Color(51, 51, 51));
-        txtMiddleName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102), 2));
+        txtMiddleName.setBorder(null);
         txtMiddleName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtMiddleNameActionPerformed(evt);
@@ -95,7 +103,7 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
         txtLastName.setBackground(new java.awt.Color(255, 255, 255));
         txtLastName.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtLastName.setForeground(new java.awt.Color(51, 51, 51));
-        txtLastName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102), 2));
+        txtLastName.setBorder(null);
         txtLastName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtLastNameActionPerformed(evt);
@@ -105,7 +113,7 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
         txtMobileNumber.setBackground(new java.awt.Color(255, 255, 255));
         txtMobileNumber.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtMobileNumber.setForeground(new java.awt.Color(51, 51, 51));
-        txtMobileNumber.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102), 2));
+        txtMobileNumber.setBorder(null);
         txtMobileNumber.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtMobileNumberActionPerformed(evt);
@@ -115,7 +123,7 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
         txtEmail.setBackground(new java.awt.Color(255, 255, 255));
         txtEmail.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         txtEmail.setForeground(new java.awt.Color(51, 51, 51));
-        txtEmail.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 102), 2));
+        txtEmail.setBorder(null);
         txtEmail.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtEmailActionPerformed(evt);
@@ -268,60 +276,22 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
     private void btnNextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNextActionPerformed
 
         String firstName = txtFirstName.getText().trim();
-        String middleName = txtMiddleName.getText().trim();
-        String lastName = txtLastName.getText().trim();
-        String email = txtEmail.getText().trim();
-        String mobile = txtMobileNumber.getText().trim();
+    String middleName = txtMiddleName.getText().trim();
+    String lastName = txtLastName.getText().trim();
+    String email = txtEmail.getText().trim();
+    String mobile = txtMobileNumber.getText().trim();
 
-        // Regex for last,firs
-        String nameRegex = "^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$";
-        String emailRegex = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
-        String mobileRegex = "^(09\\d{9}|\\+639\\d{9})$";
-
-        boolean valid = true;
-
-        if (!firstName.matches(nameRegex)) {
-            txtFirstName.setForeground(Color.RED);
-            valid = false;
-        } else {
-            txtFirstName.setForeground(Color.BLACK);
-        }
-
-        if (!middleName.matches(nameRegex)) {
-            txtMiddleName.setForeground(Color.RED);
-            valid = false;
-        } else {
-            txtMiddleName.setForeground(Color.BLACK);
-        }
-
-        if (!lastName.matches(nameRegex)) {
-            txtLastName.setForeground(Color.RED);
-            valid = false;
-        } else {
-            txtLastName.setForeground(Color.BLACK);
-        }
-
-        if (!email.matches(emailRegex)) {
-            txtEmail.setForeground(Color.RED);
-            valid = false;
-        } else {
-            txtEmail.setForeground(Color.BLACK);
-        }
-
-        if (!mobile.matches(mobileRegex)) {
-            txtMobileNumber.setForeground(Color.RED);
-            valid = false;
-        } else {
-            txtMobileNumber.setForeground(Color.BLACK);
-        }
-
-        if (!valid) {
-            JOptionPane.showMessageDialog(this,
-                    "Please check your information!",
-                    "Invalid Information",
-                    JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+    if (!validateAllFields()) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Please check the highlighted fields.",
+                "Invalid Input",
+                javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+        
+      
         
         data.firstName = firstName;
         data.middleName = middleName;
@@ -346,6 +316,7 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
            
 
             Requestform next = new Requestform(data, scheduleManager);
+            next.setLocationRelativeTo(null);
             next.setVisible(true);
             this.dispose();
         } catch (IOException e) {
@@ -357,6 +328,52 @@ public PersonalInfo(AppointmentData data, ScheduleManager scheduleManager) {
 
     }//GEN-LAST:event_btnNextActionPerformed
 
+    private static final String NAME_REGEX = "^[A-Za-zÑñ]+([ '-][A-Za-zÑñ]+)*$";
+private static final String EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
+private static final String MOBILE_REGEX = "^(09\\d{9}|\\+639\\d{9})$";
+
+private boolean validateField(javax.swing.JTextField field, String regex) {
+    String value = field.getText().trim();
+    boolean matches = !value.isEmpty() && value.matches(regex);
+    field.setForeground(matches ? java.awt.Color.BLACK : java.awt.Color.RED);
+    return matches;
+}
+
+private boolean validateAllFields() {
+    boolean firstValid = validateField(txtFirstName, NAME_REGEX);
+    boolean middleValid = validateField(txtMiddleName, NAME_REGEX);
+    boolean lastValid = validateField(txtLastName, NAME_REGEX);
+    boolean emailValid = validateField(txtEmail, EMAIL_REGEX);
+    boolean mobileValid = validateField(txtMobileNumber, MOBILE_REGEX);
+
+    return firstValid && middleValid && lastValid && emailValid && mobileValid;
+}
+
+private void setupLiveValidation() {
+    java.awt.event.KeyAdapter liveValidator = new java.awt.event.KeyAdapter() {
+        @Override
+        public void keyReleased(java.awt.event.KeyEvent e) {
+            Object src = e.getSource();
+            if (src == txtFirstName) {
+                validateField(txtFirstName, NAME_REGEX);
+            } else if (src == txtMiddleName) {
+                validateField(txtMiddleName, NAME_REGEX);
+            } else if (src == txtLastName) {
+                validateField(txtLastName, NAME_REGEX);
+            } else if (src == txtEmail) {
+                validateField(txtEmail, EMAIL_REGEX);
+            } else if (src == txtMobileNumber) {
+                validateField(txtMobileNumber, MOBILE_REGEX);
+            }
+        }
+    };
+
+    txtFirstName.addKeyListener(liveValidator);
+    txtMiddleName.addKeyListener(liveValidator);
+    txtLastName.addKeyListener(liveValidator);
+    txtEmail.addKeyListener(liveValidator);
+    txtMobileNumber.addKeyListener(liveValidator);
+}
     private void chkAgreementActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkAgreementActionPerformed
         if (chkAgreement.isSelected()) {
             btnNext.setEnabled(true);

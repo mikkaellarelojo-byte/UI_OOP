@@ -13,7 +13,7 @@ public class ChooseRegion extends javax.swing.JFrame {
     public ChooseRegion() {
 
         initComponents();
-
+        setLocationRelativeTo(null);
         setSize(1500, 700);
 
         instructionsEditor.setContentType("text/html");

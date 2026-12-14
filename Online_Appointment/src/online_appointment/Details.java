@@ -13,6 +13,7 @@ public class Details extends javax.swing.JFrame {
         this.data = data;
         makeFieldsReadOnly();
         fillFields();
+        setLocationRelativeTo(null);
     }
 
     private void makeFieldsReadOnly() {

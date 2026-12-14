@@ -8,9 +8,13 @@ public class TimeSlot extends javax.swing.JFrame {
     private String selectedTime = "";
     private javax.swing.JButton selectedTimeButton;
 
-     public TimeSlot() { //Constructor
+     public TimeSlot() { 
+
         this(LocalDate.now(), new AppointmentData());
+        pack();
+      setLocationRelativeTo(null);
     }
+
 
     private ScheduleManager scheduleManager;
     //ArrayList

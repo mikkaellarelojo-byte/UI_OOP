@@ -28,3 +28,92 @@ Middle Name: Zolina
 Last Name: Malic
 -----------------------------
 Date: 2026-12-30
+First Name: Mikka
+Middle Name: Gella
+Last Name: Relojo
+Email: mikka@gmail.com
+Mobile Number: 09605874573
+-----------------------------
+
+===== CERTIFICATE REQUESTS =====
+
+Certificate Type: Birth Certificate
+Relationship: Self
+First Name: Mikka
+Middle Name: Gella
+Last Name: Relojo
+-----------------------------
+Date: 2026-12-17
+First Name: Mikka
+Middle Name: Gella
+Last Name: Relojo
+Email: mikka@gmail.com
+Mobile Number: 09605874573
+-----------------------------
+
+===== CERTIFICATE REQUESTS =====
+
+Certificate Type: Birth Certificate
+Relationship: Self
+First Name: Mikka
+Middle Name: Gella
+Last Name: Relojo
+-----------------------------
+Date: 2026-12-16
+First Name: Mikka
+Middle Name: Gella
+Last Name: Relojo
+Email: mikka@gmail.com
+Mobile Number: 09605874573
+-----------------------------
+
+===== CERTIFICATE REQUESTS =====
+
+Certificate Type: Marriage Certificate
+Relationship: Spouse
+First Name: Mikka
+Middle Name: Gella
+Last Name: Relojo
+-----------------------------
+Date: 2026-12-18
+
+===== CERTIFICATE REQUESTS =====
+
+Certificate Type: Marriage Certificate
+Relationship: Self
+First Name: mikka
+Middle Name: gella
+Last Name: relojo
+-----------------------------
+First Name: Matt
+Middle Name: Panget
+Last Name: Santos
+Email: mikka@gmail.com
+Mobile Number: 09605874573
+-----------------------------
+
+===== CERTIFICATE REQUESTS =====
+
+Certificate Type: Birth Certificate
+Relationship: Self
+First Name: Matt
+Middle Name: Panget
+Last Name: Santos
+-----------------------------
+Date: 2026-12-15
+First Name: Shan
+Middle Name: Gella
+Last Name: Dela Cruz
+Email: shan@gmail.com
+Mobile Number: 09605874573
+-----------------------------
+
+===== CERTIFICATE REQUESTS =====
+
+Certificate Type: Marriage Certificate
+Relationship: Self
+First Name: Shan
+Middle Name: Gella
+Last Name: Dela Cruz
+-----------------------------
+Date: 2026-12-14

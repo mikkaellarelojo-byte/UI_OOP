@@ -1,5 +1,4 @@
 package online_appointment;
-
 import java.time.LocalDate;
 
 public class Booking {

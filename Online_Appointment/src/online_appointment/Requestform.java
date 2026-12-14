@@ -41,7 +41,7 @@ public class Requestform extends JFrame {
 
     public Requestform(String firstName, String middleName, String lastName, ScheduleManager scheduleManager) {
         initComponents();
-
+        setLocationRelativeTo(null);
         this.requestFirstName = firstName;
         this.requestMiddleName = middleName;
         this.requestLastName = lastName;
@@ -360,7 +360,7 @@ public class Requestform extends JFrame {
     private void styleButton(JButton button, Color color) {
 
         button.setBackground(NAVY);
-        button.setForeground(Color.BLACK);
+        button.setForeground(Color.WHITE);
 
         button.setFont(
                 new Font("Serif", Font.BOLD, 15)
